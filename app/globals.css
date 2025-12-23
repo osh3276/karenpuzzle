@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Swiss 721";
+  src: url("/fonts/Swiss721Black.ttf") format("truetype");
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Swiss 721";
+  src: url("/fonts/Swiss721Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -8,7 +20,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: "Swiss 721", sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -23,4 +35,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+p,
+h1,
+span {
+  font-family: "Swiss 721", sans-serif !important;
 }

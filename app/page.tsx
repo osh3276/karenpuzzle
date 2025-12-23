@@ -1,65 +1,109 @@
-import Image from "next/image";
+"use client";
+
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 export default function Home() {
+  const [mainView, setMainView] = useState<"home" | "card">("home");
+  const [homeSubView, setHomeSubView] = useState<"home" | "credits">("home");
+
+  const mainOffset = mainView === "home" ? "0vw" : "-100vw";
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen bg-zinc-800 overflow-x-hidden">
+      <motion.div
+        animate={{ x: mainOffset }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+        className="flex w-[200vw] h-screen"
+      >
+        {/* Home View */}
+        <div className="relative w-screen h-screen bg-zinc-800 text-white flex-shrink-0 overflow-hidden">
+          <motion.div
+            animate={{ y: homeSubView === "home" ? "0%" : "-100%" }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="absolute inset-0"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {/* Home content */}
+            <div className="h-screen flex items-center justify-center px-6 py-10 font-sans">
+              <div className="w-full max-w-5xl bg-zinc-800 px-6 py-4 sm:px-12 sm:py-6 flex flex-col gap-10">
+                <div className="flex flex-col items-start gap-4">
+                  <div className="py-2">
+                    <p className="text-4xl font-bold leading-tight font-sans">hi honey :D</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="group inline-flex items-center gap-3 bg-[#66B848] px-3 py-2 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                  >
+                    <span className="text-4xl font-bold text-white font-sans">under construction</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setMainView("card")}
+                    className="inline-flex items-center gap-3 bg-[#DC3838] px-3 py-2 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                  >
+                    <span className="text-4xl font-bold text-white font-sans">a card</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setHomeSubView("credits")}
+                    className="inline-flex items-center gap-3 bg-[#3877DC] px-3 py-2 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                  >
+                    <span className="text-4xl font-bold text-white font-sans">credits</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Credits content (below home) */}
+            <div className="h-screen relative flex items-center justify-center px-6 py-10 font-sans">
+              <button
+                onClick={() => setHomeSubView("home")}
+                type="button"
+                className="absolute top-6 left-6 inline-flex items-center gap-2 bg-zinc-700 px-4 py-2 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              >
+                <span className="text-xl font-bold text-white font-sans">← back</span>
+              </button>
+
+              <div className="w-full max-w-5xl bg-zinc-800 px-6 py-4 sm:px-12 sm:py-6 flex flex-col gap-6">
+                <h1 className="font-bold text-6xl font-sans">credits</h1>
+                <p className="text-2xl font-sans">
+                  me
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
-      </main>
+
+        {/* Card View */}
+        <div className="min-h-screen w-screen bg-zinc-800 text-white flex flex-col items-center justify-center px-2.5 py-10 font-sans relative flex-shrink-0">
+          <button
+            onClick={() => setMainView("home")}
+            type="button"
+            className="absolute top-6 left-6 inline-flex items-center gap-2 bg-zinc-700 px-4 py-2 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+          >
+            <span className="text-xl font-bold text-white font-sans">← back</span>
+          </button>
+
+          <div className="flex flex-col items-start gap-4 max-w-132.5">
+            <h1 className="font-bold text-6xl font-sans">dear karen —</h1>
+            <p className="text-2xl font-sans">
+              Merry Christmas! I thought I would try something different this year. I&#8217;ve seen people make birthday invitations on websites, and I decided to make you a Christmas card using this unorthodox medium as well. Unfortunately, I didn&#8217;t have time to finish the cool interactive puzzle I had planned. Hopefully I&#8217;ll get it finished for our anniversary. In the meantime, I hope you enjoy the real life puzzle I got. It&#8217;s very pretty lookin&#8217;.
+              <br/><br/>
+              I suppose this is a nice break from my messy handwriting too. I don&#8217;t know if you&#8217;ve noticed already, but I&#8217;ve opted to use the Mini Motorways font for this website, seeing as you&#8217;ve really taken a liking to the game.
+              <br/><br/>
+              Merry Christmas, and as always,
+              <br/><br/>
+              I love you :)
+              <br/><br/>
+              oliver
+            </p>
+          </div>
+        </div>
+
+      </motion.div>
     </div>
   );
 }
